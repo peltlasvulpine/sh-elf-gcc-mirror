@@ -1,0 +1,8 @@
+# Everything but the scripts
+*
+!fxsdk.make
+!configure.sh
+!build.sh
+!install.sh
+!uninstall.sh
+!.gitignore
