@@ -61,3 +61,5 @@ echo "$tag Cleaning up..."
 
 rm -rf binutils-$binutils_version/ build-binutils/
 rm -rf gcc-$gcc_version/ build-gcc
+
+strip bin/*
