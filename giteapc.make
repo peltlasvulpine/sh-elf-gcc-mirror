@@ -1,18 +1,18 @@
 # giteapc: version=1
+# giteapc: depends=Lephenixnoir/sh-elf-binutils
 
-binutils_version=2.35.1
-gcc_version=10.2.0
+VERSION=10.2.0
 
 configure:
-	@ ./configure.sh $(binutils_version) $(gcc_version)
+	@ ./configure.sh $(VERSION)
 
 build:
-	@ ./build.sh $(binutils_version) $(gcc_version)
+	@ ./build.sh
 
 install:
-	@ ./install.sh $(CURDIR)
+	@ ./install.sh "$(GITEAPC_PREFIX)"
 
 uninstall:
-	@ ./uninstall.sh $(CURDIR)
+	@ ./uninstall.sh "$(GITEAPC_PREFIX)"
 
 .PHONY: configure build install uninstall

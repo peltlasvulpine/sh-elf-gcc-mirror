@@ -5,4 +5,5 @@
 !build.sh
 !install.sh
 !uninstall.sh
+!util.sh
 !.gitignore

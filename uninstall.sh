@@ -1,7 +1,14 @@
 #! /usr/bin/env bash
 
-rm -rf bin/ include/ lib/ libexec/ sh3eb-elf/ share/
-rm -rf binutils-*/ binutils-*.tar.* gcc-*/ gcc-*.tar.*
-rm -rf build-binutils/ build-gcc/
+source util.sh
+PREFIX="$1"
 
-echo "<sh-elf-gcc> You can now remove $1/bin from your PATH."
+# Remove symlinks
+echo "$TAG Removing symlinks to binaries..."
+for x in bin/*; do
+  rm "$PREFIX/$x"
+done
+
+# Remove local files
+echo "$TAG Removing installed files..."
+rm -rf bin/ include/ lib/ libexec/ share/
