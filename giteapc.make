@@ -1,4 +1,4 @@
-# fxsdk: version=1
+# giteapc: version=1
 
 binutils_version=2.35.1
 gcc_version=10.2.0

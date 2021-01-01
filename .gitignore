@@ -1,6 +1,6 @@
 # Everything but the scripts
 *
-!fxsdk.make
+!giteapc.make
 !configure.sh
 !build.sh
 !install.sh
