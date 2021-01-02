@@ -4,6 +4,10 @@
 PREFIX ?= $(GITEAPC_PREFIX)
 VERSION = 10.2.0
 
+ifneq ($(GITEAPC_CONFIG),)
+include giteapc-config-$(GITEAPC_CONFIG).make
+endif
+
 configure:
 	@ ./configure.sh $(VERSION)
 
