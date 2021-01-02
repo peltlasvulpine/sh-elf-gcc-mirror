@@ -36,6 +36,15 @@ mkdir build
 # directory and later symlink executables to $PREFIX/bin.
 
 PREFIX="$(pwd)"
+
+# Symlink as, ld, ar and ranlib, which gcc will not find by itself (we renamed
+# them from sh3eb-elf-* to sh-elf-* with --program-prefix).
+mkdir -p sh3eb-elf/bin
+ln -s $(command -v sh-elf-as) sh3eb-elf/bin/as
+ln -s $(command -v sh-elf-ld) sh3eb-elf/bin/ld
+ln -s $(command -v sh-elf-ar) sh3eb-elf/bin/ar
+ln -s $(command -v sh-elf-ranlib) sh3eb-elf/bin/ranlib
+
 cd build
 
 echo "$TAG Configuring gcc..."
