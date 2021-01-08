@@ -1,5 +1,8 @@
 #! /usr/bin/env bash
 
+# Avoid rebuilds of the same version
+[[ ! -d build ]] && exit 0
+
 source util.sh
 cd build
 

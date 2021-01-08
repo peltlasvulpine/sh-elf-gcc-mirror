@@ -9,7 +9,7 @@ include giteapc-config-$(GITEAPC_CONFIG).make
 endif
 
 configure:
-	@ ./configure.sh $(VERSION)
+	@ ./configure.sh $(VERSION) "$(PREFIX)"
 
 build:
 	@ ./build.sh

@@ -3,8 +3,21 @@
 source util.sh
 
 VERSION=$1
+PREFIX="$2"
 URL="https://ftp.gnu.org/gnu/gcc/gcc-$VERSION/gcc-$VERSION.tar.xz"
 ARCHIVE=$(basename "$URL")
+
+# Avoid rebuilds of the same version
+
+existing_gcc="$PREFIX/bin/sh-elf-gcc"
+
+if [[ -f "$existing_gcc" ]]; then
+  existing_version=$(sh-elf-gcc --version | head -n 1 | grep -Eo '[0-9.]+$')
+  if [[ $existing_version == $VERSION ]]; then
+    echo "$TAG Version $VERSION already installed, skipping rebuild"
+    exit 0
+  fi
+fi
 
 # Download archive
 
