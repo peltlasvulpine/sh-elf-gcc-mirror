@@ -11,3 +11,9 @@ You can also install manually. First install [`sh-elf-binutils`](https://gitea.p
 ```
 % make -f giteapc.make configure build install PREFIX=$HOME/.local
 ```
+
+An `any` configuration is provided in case GCC is already installed externally, to have this package installed without rebuilding it.
+
+```
+% giteapc install Lephenixnoir/sh-elf-gcc:any
+```

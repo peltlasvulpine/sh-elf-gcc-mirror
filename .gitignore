@@ -1,6 +1,7 @@
 # Everything but the scripts
 *
 !giteapc.make
+!giteapc-config-any.make
 !configure.sh
 !build.sh
 !install.sh

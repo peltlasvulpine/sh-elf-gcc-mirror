@@ -19,6 +19,15 @@ if [[ -f "$existing_gcc" ]]; then
   fi
 fi
 
+# Aggressive parameter to avoid rebuilds
+
+if [[ ! -z "$ACCEPT_ANY" ]]; then
+  if command -v sh-elf-gcc >/dev/null 2>&1; then
+    echo "$TAG sh-elf-gcc in PATH and ACCEPT_ANY is set, skipping build"
+    exit 0
+  fi
+fi
+
 # Download archive
 
 if [[ -f "$ARCHIVE" ]]; then
