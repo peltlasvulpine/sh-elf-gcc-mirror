@@ -47,10 +47,10 @@ else
   fi
 fi
 
-# Extract archive
+# Extract archive (openBSD-compliant version)
 
 echo "$TAG Extracting $ARCHIVE..."
-tar -xJf $ARCHIVE
+unxz -c < $ARCHIVE | tar -xf -
 
 # Create build folder
 
