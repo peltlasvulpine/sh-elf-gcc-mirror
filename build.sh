@@ -13,6 +13,12 @@ else
   cores=$(nproc)
 fi
 
+if command -v gmake >/dev/null 2>&1; then
+  make_command=gmake
+else
+  make_command=make
+fi
+
 echo "$TAG Compiling gcc (usually 10-20 minutes)..."
 run_quietly giteapc-build.log \
-make -j"$cores" all-gcc all-target-libgcc
+$make_command -j"$cores" all-gcc all-target-libgcc

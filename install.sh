@@ -6,10 +6,16 @@
 source util.sh
 PREFIX="$1"
 
+if command -v gmake >/dev/null 2>&1; then
+  make_command=gmake
+else
+  make_command=make
+fi
+
 cd build
 echo "$TAG Installing to local folder..."
 run_quietly giteapc-install.log \
-make install-strip-gcc install-strip-target-libgcc
+$make_command install-strip-gcc install-strip-target-libgcc
 cd ..
 
 # Symbolic link executables to $PREFIX/bin
