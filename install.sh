@@ -25,6 +25,8 @@ for x in bin/*; do
 done
 
 # Cleanup build files
-echo "$TAG Cleaning up build files..."
-rm -rf gcc-*/ gcc-*.tar.*
-rm -rf build/
+if [[ -z $NO_CLEAN ]]; then
+  echo "$TAG Cleaning up build files..."
+  rm -rf gcc-*/ gcc-*.tar.*
+  rm -rf build/
+fi

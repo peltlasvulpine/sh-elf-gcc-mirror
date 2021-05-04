@@ -2,6 +2,7 @@
 *
 !giteapc.make
 !giteapc-config-any.make
+!giteapc-config-noclean.make
 !configure.sh
 !build.sh
 !install.sh
