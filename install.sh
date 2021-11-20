@@ -20,6 +20,7 @@ cd ..
 
 # Symbolic link executables to $PREFIX/bin
 echo "$TAG Symlinking binaries..."
+mkdir -p "$PREFIX/bin"
 for x in bin/*; do
   ln -sf "$(pwd)/$x" "$PREFIX/$x"
 done
