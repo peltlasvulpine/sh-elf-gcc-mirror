@@ -7,7 +7,7 @@ source util.sh
 cd build
 
 # Number of processor cores
-if [[ $(uname) == "OpenBSD" ]]; then
+if [[ $(uname) == "OpenBSD" || $(uname) == "Darwin" ]]; then
   cores=$(sysctl -n hw.ncpu)
 else
   cores=$(nproc)
