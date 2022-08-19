@@ -1,7 +1,7 @@
 #! /usr/bin/env bash
 
 # Avoid rebuilds of the same version
-[[ ! -d build ]] && exit 0
+[[ -e "build/giteapc-skip-rebuild.txt" ]] && exit 0
 
 source util.sh
 cd build
@@ -13,12 +13,12 @@ else
   cores=$(nproc)
 fi
 
-if command -v gmake >/dev/null 2>&1; then
-  make_command=gmake
+if [[ -e "giteapc-build-libstdcxx.txt" ]]; then
+  echo "$TAG Compiling libstdc++-v3..."
+  run_quietly giteapc-build-libstdcxx.log \
+  $MAKE_COMMAND -j"$cores" all-target-libstdc++-v3
 else
-  make_command=make
+  echo "$TAG Compiling gcc (usually 10-20 minutes)..."
+  run_quietly giteapc-build.log \
+  $MAKE_COMMAND -j"$cores" all-gcc all-target-libgcc
 fi
-
-echo "$TAG Compiling gcc (usually 10-20 minutes)..."
-run_quietly giteapc-build.log \
-$make_command -j"$cores" all-gcc all-target-libgcc

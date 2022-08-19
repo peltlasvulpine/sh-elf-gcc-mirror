@@ -1,12 +1,4 @@
-# Everything but the scripts
-*
-!giteapc.make
-!giteapc-config-any.make
-!giteapc-config-noclean.make
-!configure.sh
-!build.sh
-!install.sh
-!uninstall.sh
-!util.sh
-!.gitignore
-!README.md
+/gcc-*/
+/gcc-*.tar.*
+/build*/
+/giteapc-config.make

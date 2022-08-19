@@ -1,24 +1,54 @@
-# Automatic `sh-elf-gcc` installer
+# SuperH toolchain: `sh-elf-gcc`
 
-This script can be used to automatically compile and install a GCC cross-compiler targeting SH3 and SH4 calculators. The normal use is with GiteaPC:
+This repository provides scripts to automatically compile and install an SH3/SH4-compatible [GCC cross-compiler](https://gcc.gnu.org/). GCC is a collection of compilers most commonly used for C/C++.
 
-```
+The following three methods can be used to install the compiler with different levels of automation.
+
+Note that this repository should usually be built twice: first to build the compiler, and then after the libc is installed to build the C++ library.
+
+## Method 1: Using GiteaPC
+
+The most common way to install this compiler is for the fxSDK, and it can be automated with [GiteaPC](/Lephenixnoir/GiteaPC):
+
+```bash
 % giteapc install Lephenixnoir/sh-elf-gcc
 ```
 
-You can also install manually. First install [`sh-elf-binutils`](https://gitea.planet-casio.com/Lephenixnoir/sh-elf-binutils), then run the GiteaPC Makefile with a manually-specified install prefix:
+This installs GCC (and binutils if missing) in the fxSDK's SuperH system root. Note that at first it will *not* install the C++ standard library libstdc++, because it requires the C standard library which is not available at this stage. After you install [fxlibc](/Vhex-Kernel-Core/fxlibc/) you should run GiteaPC's install command again, and this time the scripts will build libstdc++. The GiteaPC tutorial has more detailed instructions about this two-stage process.
 
-```
-% make -f giteapc.make configure build install PREFIX=$HOME/.local
-```
+A `:any` configuration is provided in case you already have another version of GCC installed in the fxSDK sysroot and want to keep using it (ie. skip a version upgrade). This will mark this repository as installed, so other repositories depending on it can build, without actually compiling binutils.
 
-An `any` configuration is provided in case GCC is already installed externally, to have this package installed without rebuilding it.
-
-```
+```bash
 % giteapc install Lephenixnoir/sh-elf-gcc:any
 ```
 
-## Notes on building libstdc++-v3
+A `:clean` configuration is also provided if you want to clean up the source and build files automatically after the second pass. This frees up some disk space.
+
+```bash
+% giteapc install Lephenixnoir/sh-elf-gcc:clean
+```
+
+## Method 2: Manually running the scripts
+
+Make sure to previously install:
+
+* [fxSDK](https://gitea.planet-casio.com/Lephenixnoir/fxsdk) ≥ 2.8.1 (provides the sysroot)
+* [binutils for SuperH](https://gitea.planet-casio.com/Lephenixnoir/sh-elf-binutils)
+* Most of the [requirements for GCC](https://gcc.gnu.org/install/prerequisites.html) are checked in the binutils `configure.sh`
+
+Follow the same procedure as for binutils; preferably use the same `PREFIX`.
+
+```bash
+% make -f giteapc.make configure build install PREFIX="$HOME/.local"
+```
+
+## Method 3: Fully manually
+
+TODO: Manual install tutorial and link to the Planète Casio one
+
+TODO: The stuff below about libstdc++ is outdated, we can now build the entire thing
+
+**Notes on building libstdc++-v3**
 
 These are experimental notes on attempts at building the C++ standard library implementation bundled with GCC, `libstdc++-v3`. For the official manual, see [libstdc++ info manual, Chapter 2: Setup](https://gcc.gnu.org/onlinedocs/libstdc++/manual/setup.html) (gcc.gnu.org).
 
@@ -81,17 +111,3 @@ If it succeeds, install.
 ```
 % make install-strip-target-libstdc++-v3
 ```
-
-### Current problems
-
-Hard problems:
-
-* None. The free-standing subset compiles.
-
-Things that look like they could be involved in problems:
-
-* Anything that is not in the fxlibc can fail to link.
-
-* The conftest programs are built without `-ffreestanding`, which means autoconf cannot really link stuff. This is probably not too much of a problem, because it's cross-compiled anyway so there's nothing to do with a linked program, but who knows.
-
-* autoconf compiles conftest programs as if on a fully-featured dynamic OS, which is nowhere near true (eg. it builds with `-shared-libgcc`).
