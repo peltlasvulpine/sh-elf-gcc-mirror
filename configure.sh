@@ -21,7 +21,7 @@ CAN_BUILD_LIBSTDCXX=
 #---
 
 if [[ -f "$SYSROOT_GCC" ]]; then
-  SYSROOT_GCC_VERSION=$("$SYSROOT_GCC" --version | head -n 1 | grep -Eo '[0-9.]+$')
+  SYSROOT_GCC_VERSION=$("$SYSROOT_GCC" --version | head -n 1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+')
 
   # TODO: Once we start using the full C++ library, check for libstdc++.a instead
   LIBSTDCXX_FILE=$("$SYSROOT_GCC" -print-file-name=libsupc++.a)
@@ -97,6 +97,13 @@ else
     echo "$TAG Applying patches/gcc-11.1.0-libstdc++-v3-skip-dlopen.patch..."
     patch -u -N -p0 < patches/gcc-11.1.0-libstdc++-v3-skip-dlopen.patch
   fi
+
+  if [[ "$VERSION" = "13.1.0" ]]; then
+    echo "$TAG Applying patches/gcc-13.1.0-rustc-codegen-gcc.patch..."
+    cd gcc-$VERSION
+    patch -t -u -N -p1 < ../patches/gcc-13.1.0-rustc-codegen-gcc.patch
+    cd ..
+  fi
 fi
 
 # Download prerequisites
@@ -142,7 +149,8 @@ elif [[ "$SYSROOT_GCC_VERSION" != "$VERSION" ]]; then
     --prefix="$SYSROOT"                     \
     --target="sh3eb-elf"                    \
     --with-multilib-list="m3,m4-nofpu"      \
-    --enable-languages="c,c++"              \
+    --enable-languages="c,c++,jit"          \
+    --enable-host-shared                    \
     --without-headers                       \
     --program-prefix="sh-elf-"              \
     --enable-libssp                         \
