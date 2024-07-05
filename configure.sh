@@ -96,6 +96,9 @@ else
   if [[ "$VERSION" = "11.1.0" ]]; then
     echo "$TAG Applying patches/gcc-11.1.0-libstdc++-v3-skip-dlopen.patch..."
     patch -u -N -p0 < patches/gcc-11.1.0-libstdc++-v3-skip-dlopen.patch
+  elif [[ "$VERSION" = "14.1.0" ]]; then
+    echo "$TAG Applying patches/gcc-14.1.0-libgcc-use-soft-fp.patch..."
+    patch -u -N -p0 < patches/gcc-14.1.0-libgcc-use-soft-fp.patch
   fi
 fi
 

@@ -2,7 +2,7 @@
 # giteapc: depends=Lephenixnoir/sh-elf-binutils
 
 PREFIX ?= $(GITEAPC_PREFIX)
-VERSION = 11.1.0
+VERSION = 14.1.0
 
 -include giteapc-config.make
 
