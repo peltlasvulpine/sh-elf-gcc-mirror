@@ -139,6 +139,9 @@ elif [[ "$SYSROOT_GCC_VERSION" != "$VERSION" ]]; then
   [[ -d build ]] && rm -rf build
   mkdir build
 
+  # Updating CC and CXX is to ensure we default to C17/C++14 as there are
+  # libraries (libcody) that won't build in the newer default of C++23.
+  # See: https://github.com/KallistiOS/KallistiOS/pull/1479
   cd build
   run_quietly giteapc-configure.log         \
   ../gcc-$VERSION/configure                 \
@@ -155,6 +158,8 @@ elif [[ "$SYSROOT_GCC_VERSION" != "$VERSION" ]]; then
     --disable-threads                       \
     --disable-libstdcxx-verbose             \
     --enable-cxx-flags="-fno-exceptions"    \
+    CC="cc -std=gnu17"                      \
+    CXX="c++ -std=gnu++14"                  \
     $EXTRA_ARGS
   cd ..
 else
