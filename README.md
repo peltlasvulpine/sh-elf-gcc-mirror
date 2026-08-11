@@ -125,3 +125,64 @@ Once the libc is available we can come back to GCC's build folder and actually c
 ```
 
 You can then clean up the source archive, source files, and build folder if needed. Link add-ins with `-lm -lstdc++ -lc -lgcc` in this order for the best results.
+
+## Notes for developers
+
+The following are notes for people tinkering with GCC.
+
+### Running the testsuite
+
+Based on [discussions on the `gcc-patches` mailing list](https://gcc.gnu.org/pipermail/gcc-patches/2024-July/656514.html), here's one method to run the GCC testsuite to validate that the compiler works (and support patches). For a patch test, you'll want to run the test suite twice, one with a version of GCC that doesn't include the patch, and one for a version that does include it, so you can check for regressions. Not all the tests will pass so this comparison is necessary.
+
+First, remove any other builds of `sh-elf-gcc` from your PATH so nothing interferes.
+
+```bash
+% export PATH="..."
+```
+
+In a clean folder `${TOP}`, grab copies of binutils-gdb, newlib, and gcc (likely a symlink to your edits).
+
+```bash
+% cd ${TOP}
+% git clone git://sourceware.org/git/binutils-gdb.git
+% git clone https://sourceware.org/git/newlib-cygwin.git newlib
+% ln -sf <YOUR_PATH_TO_GCC> gcc
+```
+
+First build binutils and GDB, then GCC (just the compiler), the newlib, then finally the rest of GCC.
+
+```bash
+% PREFIX="<YOUR_PREFIX>"
+
+# binutils and gdb
+% cd ${TOP}/build-binutils-gdb
+% ../binutils-gdb/configure --target=sh-elf --prefix="$PREFIX" --disable-nls --disable-werror --enable-initfini-array
+% make all
+% make install
+
+# GCC (just the compiler)
+% cd ${TOP}/build-gcc
+% ../gcc/configure --target=sh-elf --prefix="$PREFIX" --enable-languages=c,c++,lto --disable-nls --disable-werror --with-newlib --enable-lto --enable-multilib --disable-libstdcxx-verbose
+% make all-gcc
+% make install-gcc
+
+# newlib
+% cd ${TOP}/build-newlib
+% CFLAGS_FOR_TARGET="-Wno-error=implicit-function-declaration -Wno-implicit-int" ../newlib/configure --target=sh-elf --prefix="$PREFIX" --enable-lto --enable-multilib
+% make all
+% make install
+
+# GCC (full)
+% cd ${TOP}/build-gcc
+% rm -rf *
+% ../gcc/configure --target=sh-elf --prefix="$PREFIX" --enable-languages=c,c++,lto --disable-nls --disable-werror --with-newlib --enable-lto --enable-multilib --disable-libstdcxx-verbose
+% make all
+% make install
+```
+
+Finally, run the tests in the GCC build folder. Make sure to include some -j in there as it will be slow.
+
+```bash
+% cd ${TOP}/build-gcc
+% make check -j8 RUNTESTFLAGS="--target_board=sh-sim\{-m2/-ml,-m2/-mb,-m4-nofpu/-mb\} 2>&1 | tee tests-vanilla.log"
+```
