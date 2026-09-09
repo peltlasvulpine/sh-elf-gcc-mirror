@@ -4,7 +4,7 @@ source util.sh
 
 VERSION=$1
 PREFIX="$2"
-URL="https://ftpmirror.gnu.org/gnu/gcc/gcc-$VERSION/gcc-$VERSION.tar.xz"
+URL="https://ftp.gnu.org/gnu/gcc/gcc-$VERSION/gcc-$VERSION.tar.xz"
 ARCHIVE=$(basename "$URL")
 
 # Final location of gcc in the sysroot
